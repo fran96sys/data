@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Reserva de vacaciones</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="panel" aria-labelledby="datos-title">
+      <div class="section-heading"><span class="step">01</span><div><h2 id="datos-title">Tus datos</h2><p>Usaremos tu CI para evitar reservas duplicadas.</p></div></div>
+      <div class="fields">
+        <label>Nombre completo<input id="nombre" type="text" maxlength="120" autocomplete="name" placeholder="Escribe tu nombre" required></label>
+        <label>CI<input id="ci" type="text" maxlength="30" inputmode="text" autocomplete="off" placeholder="Número de documento" required></label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="meses-title">
+      <div class="section-heading"><span class="step">02</span><div><h2 id="meses-title">Mes disponible</h2><p>Máximo 7 personas por mes. Los cupos se actualizan automáticamente.</p></div></div>
+      <div id="months" class="months" aria-live="polite"></div>
+      <p id="status" class="status" role="status">Cargando disponibilidad…</p>
+      <button id="confirm" class="confirm" type="button" disabled>Confirmar reserva</button>
+      <p class="notice">Al confirmar, la reserva queda definitiva. Revisa bien el mes antes de continuar.</p>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

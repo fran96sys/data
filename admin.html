@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración de vacaciones</title><link rel="stylesheet" href="css/styles.css">
+  <style>
+    .admin-shell{width:min(1050px,calc(100% - 32px));margin:0 auto;padding:48px 0}.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0}.admin-actions{display:flex;gap:8px}.secondary{border:1px solid #dce3dc;background:white;color:#26382c;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}.secondary:disabled{opacity:.5;cursor:not-allowed}.login{max-width:450px}.table-wrap{overflow:auto;border:1px solid #e4e9e2;border-radius:12px}table{width:100%;border-collapse:collapse;background:white;font-size:13px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #edf0ec;white-space:nowrap}th{background:#f7f9f5;color:#526257}tbody tr:last-child td{border-bottom:0}.empty{padding:28px;text-align:center;color:#718078}
+  </style>
+</head>
+<body><main class="admin-shell">
+  <p class="eyebrow">PANEL PRIVADO</p><h1>Administración de vacaciones</h1>
+  <section id="login-panel" class="panel login"><div class="section-heading"><span class="step">🔒</span><div><h2>Iniciar sesión</h2><p>Usa la cuenta administradora creada en Supabase.</p></div></div>
+    <label>Correo electrónico<input id="email" type="email" autocomplete="username" placeholder="admin@ejemplo.com"></label>
+    <label style="display:block;margin-top:14px">Contraseña<input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></label>
+    <button id="login" class="confirm" style="margin-top:18px">Entrar</button><p id="login-status" class="status" role="status"></p>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="admin-top"><p id="summary" class="intro">Cargando reservas…</p><div class="admin-actions"><button id="pdf" class="confirm" style="width:auto">Descargar PDF</button><button id="logout" class="secondary">Cerrar sesión</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>CI</th><th>Mes</th><th>Fecha de reserva</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No hay reservas registradas.</div></div>
+    <p id="dash-status" class="status" role="status"></p>
+  </section>
+</main>
+<script src="js/config.js"></script><script type="module" src="js/admin.js"></script></body></html>
