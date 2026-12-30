@@ -19,11 +19,11 @@ async function loadReservations() {
   const body=document.querySelector('#rows');body.replaceChildren();
   reservations.forEach(r=>{
     const tr=document.createElement('tr');
-    [r.grado,r.nombre,r.ci,r.numero_escalafon,r.unidad_cargo,r.antiguedad_anios,r.dias_correspondientes,r.mes,r.creado_en ? new Date(r.creado_en).toLocaleString('es') : ''].forEach(value=>{const td=document.createElement('td');td.textContent=value??'';tr.append(td);});
+    [r.grado,r.nombre,r.ci,r.numero_escalafon,r.unidad_cargo,r.antiguedad_anios,r.dias_correspondientes,r.creado_en ? new Date(r.creado_en).toLocaleString('es') : ''].forEach(value=>{const td=document.createElement('td');td.textContent=value??'';tr.append(td);});
     body.append(tr);
   });
   document.querySelector('#empty').hidden=reservations.length>0;
-  document.querySelector('#summary').textContent=`${reservations.length} reservas · ${new Set(reservations.map(r=>r.mes)).size} meses con reservas`;
+  document.querySelector('#summary').textContent=`${reservations.length} registros`;
   message(dashStatus,'');
 }
 async function syncSession(){const {data}=await client.auth.getSession();showSignedIn(Boolean(data.session));if(data.session)await loadReservations();}
@@ -45,8 +45,8 @@ document.querySelector('#pdf').addEventListener('click',async()=>{
   doc.setFontSize(9);doc.setFont('helvetica','normal');doc.text('DIRECCION NACIONAL DE TRANSITO - TRANSPORTE Y SEGURIDAD VIAL',38,19);
   doc.text('DIRECCION DEPARTAMENTAL DE TRANSITO TARIJA - BOLIVIA',38,24);
   doc.setFontSize(12);doc.setFont('helvetica','bold');doc.text('ANEXO 1 - PROGRAMACION DE VACACION ANUAL',14,35);
-  const cols=['N','GRADO','NOMBRE Y APELLIDO','CEDULA DE IDENTIDAD','NRO. DE ESCALAFON','UNIDAD Y/O CARGO','ANTIGUEDAD / ANOS DE SERVICIO','DIAS CORRESPONDIENTES','MES DE PROGRAMACION VACACION ANUAL'];
-  const rows=reservations.map((r,i)=>[i+1,r.grado,r.nombre,r.ci,r.numero_escalafon,r.unidad_cargo,r.antiguedad_anios,r.dias_correspondientes,r.mes]);
+  const cols=['N','GRADO','NOMBRE Y APELLIDO','CEDULA DE IDENTIDAD','NRO. DE ESCALAFON','UNIDAD Y/O CARGO','ANTIGUEDAD / ANOS DE SERVICIO','DIAS CORRESPONDIENTES'];
+  const rows=reservations.map((r,i)=>[i+1,r.grado,r.nombre,r.ci,r.numero_escalafon,r.unidad_cargo,r.antiguedad_anios,r.dias_correspondientes]);
   const {default:autoTable}=await import('https://esm.sh/jspdf-autotable@3.8.4');
   autoTable(doc,{head:[cols],body:rows,startY:40,theme:'grid',styles:{fontSize:7,cellPadding:2,halign:'center',valign:'middle'},headStyles:{fillColor:[238,242,235],textColor:[20,35,25],fontStyle:'bold'},columnStyles:{0:{cellWidth:8},1:{cellWidth:18},2:{cellWidth:35},3:{cellWidth:23},4:{cellWidth:20},5:{cellWidth:31},6:{cellWidth:23},7:{cellWidth:21},8:{cellWidth:30}}});
   doc.save('programacion-vacacion-anual.pdf');
@@ -65,9 +65,9 @@ document.querySelector('#excel').addEventListener('click',async()=>{
   sheet.mergeCells('C2:I2');sheet.getCell('C2').value='DIRECCION NACIONAL DE TRANSITO - TRANSPORTE Y SEGURIDAD VIAL';
   sheet.mergeCells('C3:I3');sheet.getCell('C3').value='DIRECCION DEPARTAMENTAL DE TRANSITO TARIJA - BOLIVIA';
   sheet.mergeCells('A5:I5');sheet.getCell('A5').value='ANEXO 1 - PROGRAMACION DE VACACION ANUAL';
-  ['N','GRADO','NOMBRE Y APELLIDO','CEDULA DE IDENTIDAD','NRO. DE ESCALAFON','UNIDAD Y/O CARGO','ANTIGUEDAD / ANOS DE SERVICIO','DIAS CORRESPONDIENTES','MES DE PROGRAMACION VACACION ANUAL'].forEach((title,i)=>{sheet.getCell(6,i+1).value=title;});
+  ['N','GRADO','NOMBRE Y APELLIDO','CEDULA DE IDENTIDAD','NRO. DE ESCALAFON','UNIDAD Y/O CARGO','ANTIGUEDAD / ANOS DE SERVICIO','DIAS CORRESPONDIENTES'].forEach((title,i)=>{sheet.getCell(6,i+1).value=title;});
   reservations.forEach((r,i)=>{
-    [i+1,r.grado,r.nombre,r.ci,r.numero_escalafon,r.unidad_cargo,r.antiguedad_anios,r.dias_correspondientes,r.mes].forEach((value,j)=>{sheet.getCell(i+7,j+1).value=value??'';});
+    [i+1,r.grado,r.nombre,r.ci,r.numero_escalafon,r.unidad_cargo,r.antiguedad_anios,r.dias_correspondientes].forEach((value,j)=>{sheet.getCell(i+7,j+1).value=value??'';});
   });
   sheet.columns=[{width:6},{width:13},{width:30},{width:20},{width:18},{width:28},{width:23},{width:22},{width:30}];
   sheet.eachRow((row,rowNumber)=>{
@@ -78,7 +78,7 @@ document.querySelector('#excel').addEventListener('click',async()=>{
   });
   for(let i=1;i<=3;i++){sheet.getRow(i).height=20;sheet.getCell(`C${i}`).font={bold:i===1,size:i===1?14:10};}
   sheet.getRow(5).height=26;sheet.getCell('A5').font={bold:true,size:12};sheet.getCell('A5').alignment={vertical:'middle',horizontal:'center'};
-  sheet.autoFilter={from:{row:6,column:1},to:{row:6,column:9}};
+  sheet.autoFilter={from:{row:6,column:1},to:{row:6,column:8}};
   const file=await workbook.xlsx.writeBuffer();
   const blob=new Blob([file],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='programacion-vacacion-anual.xlsx';link.click();URL.revokeObjectURL(link.href);

@@ -3,39 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f2">
-  <title>Reserva de vacaciones</title>
+  <title>Registro de datos</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <main class="shell">
-    <section class="panel" aria-labelledby="meses-title">
-      <div class="section-heading"><span class="step">01</span><div><h2 id="meses-title">Mes disponible</h2><p>Máximo 7 personas por mes. Selecciona un mes para completar tus datos.</p></div></div>
-      <div id="months" class="months" aria-live="polite"></div>
-      <p id="status" class="status" role="status">Cargando disponibilidad…</p>
-      <p class="notice">Al confirmar, la reserva queda definitiva. Revisa bien el mes antes de continuar.</p>
+    <section class="panel">
+      <div class="section-heading"><div><h2>Registro de datos</h2><p>Completa tus datos y pulsa Guardar.</p></div></div>
+      <form id="registro">
+        <div class="form-grid">
+          <label>Grado<input name="grado" maxlength="80" required></label>
+          <label>Nombre y apellido<input name="nombre" maxlength="120" autocomplete="name" required></label>
+          <label>Cédula de identidad (CI)<input name="ci" maxlength="30" required></label>
+          <label>N.º de escalafón<input name="numero_escalafon" maxlength="40" required></label>
+          <label>Unidad y/o cargo<input name="unidad_cargo" maxlength="150" required></label>
+          <label>Antigüedad (años de servicio)<input name="antiguedad_anios" type="number" min="0" max="80" step="1" required></label>
+          <label>Días correspondientes<input name="dias_correspondientes" type="number" min="1" max="365" step="1" required></label>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <button id="save" class="confirm" type="submit">Guardar datos</button>
+      </form>
     </section>
   </main>
-  <dialog id="reservation-dialog" class="reservation-dialog">
-    <form id="reservation-form" method="dialog" class="dialog-card">
-      <button id="close-dialog" class="dialog-close" type="button" aria-label="Cerrar">×</button>
-      <p class="eyebrow">DATOS DE VACACIONES</p>
-      <h2>Reserva para <span id="dialog-month"></span></h2>
-      <p class="dialog-intro">Completa los datos del formulario antes de confirmar.</p>
-      <div class="form-grid">
-        <label>Grado<input name="grado" type="text" maxlength="80" required></label>
-        <label>Nombre y apellido<input name="nombre" type="text" maxlength="120" autocomplete="name" required></label>
-        <label>Cédula de identidad (CI)<input name="ci" type="text" maxlength="30" required></label>
-        <label>N.º de escalafón<input name="numero_escalafon" type="text" maxlength="40" required></label>
-        <label>Unidad y/o cargo<input name="unidad_cargo" type="text" maxlength="150" required></label>
-        <label>Antigüedad (años de servicio)<input name="antiguedad_anios" type="number" min="0" max="80" step="1" required></label>
-        <label>Días correspondientes<input name="dias_correspondientes" type="number" min="1" max="365" step="1" required></label>
-      </div>
-      <p id="form-status" class="status" role="status"></p>
-      <button id="confirm" class="confirm" type="submit">Confirmar reserva</button>
-      <p class="notice">La reserva queda confirmada al pulsar este botón.</p>
-    </form>
-  </dialog>
   <script src="js/config.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
