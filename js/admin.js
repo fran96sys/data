@@ -18,7 +18,7 @@ async function loadReservations() {
   const body=document.querySelector('#rows');body.replaceChildren();
   reservations.forEach(r=>{
     const tr=document.createElement('tr');
-    [r.nombre,r.ci,r.mes,r.creado_en ? new Date(r.creado_en).toLocaleString('es') : ''].forEach(value=>{const td=document.createElement('td');td.textContent=value??'';tr.append(td);});
+    [r.grado,r.nombre,r.ci,r.numero_escalafon,r.unidad_cargo,r.antiguedad_anios,r.dias_correspondientes,r.mes,r.creado_en ? new Date(r.creado_en).toLocaleString('es') : ''].forEach(value=>{const td=document.createElement('td');td.textContent=value??'';tr.append(td);});
     body.append(tr);
   });
   document.querySelector('#empty').hidden=reservations.length>0;
@@ -40,8 +40,8 @@ document.querySelector('#pdf').addEventListener('click',async()=>{
   const doc=new jsPDF({orientation:'landscape'});
   doc.setFontSize(18);doc.text('Reservas de vacaciones',14,18);
   doc.setFontSize(10);doc.text(`Total: ${reservations.length} reservas`,14,25);
-  const cols=['Nombre','CI','Mes','Fecha de reserva'];
-  const rows=reservations.map(r=>[r.nombre,r.ci,r.mes,r.creado_en?new Date(r.creado_en).toLocaleString('es'):'']);
+  const cols=['Grado','Nombre y apellido','CI','N.º escalafón','Unidad/cargo','Años servicio','Días','Mes','Fecha'];
+  const rows=reservations.map(r=>[r.grado,r.nombre,r.ci,r.numero_escalafon,r.unidad_cargo,r.antiguedad_anios,r.dias_correspondientes,r.mes,r.creado_en?new Date(r.creado_en).toLocaleString('es'):'']);
   if(doc.autoTable){doc.autoTable({head:[cols],body:rows,startY:31,styles:{fontSize:9}});}else{
     const {default: autoTable}=await import('https://esm.sh/jspdf-autotable@3.8.4');autoTable(doc,{head:[cols],body:rows,startY:31,styles:{fontSize:9}});
   }
